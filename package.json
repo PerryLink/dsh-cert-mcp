@@ -58,7 +58,7 @@
     "url": "https://github.com/sponsors/PerryLink"
   },
   "scripts": {
-    "check": "pnpm run typecheck && pnpm test",
+    "check": "pnpm run typecheck && pnpm test && pnpm run typecheck:ci && pnpm run check:readmes",
     "check:readmes": "node scripts/check-readme-sync.mjs",
     "test": "node test/smoke.mjs && node --test \"test/*.spec.mjs\"",
     "typecheck": "tsc -p tsconfig.check.json",
