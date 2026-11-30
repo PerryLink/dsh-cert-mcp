@@ -6,3 +6,4 @@ node_modules/
 # the test suites) installs with pnpm, and pnpm-workspace.yaml keeps this repo
 # its own workspace root; the lockfile is tracked so CI installs the exact
 # reviewed graph.
+.tmp/
