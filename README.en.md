@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: a read-only MCP endpoint that hands certification grades, snapshot dates and five-dimension evidence to an agent">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: a read-only MCP endpoint that hands certification grades, snapshot dates and five-dimension evidence to an agent">
 </picture>
 
 # dsh-cert-mcp
@@ -44,13 +44,13 @@ A read-only MCP server: it exposes the `dsh-plugin-certification` registry as th
 What it deliberately does not do: it writes nothing, executes nothing, needs no credentials, and does not decide whether a plugin is worth installing. A missing record does **not** mean a plugin is uncertified (the registry is an opt-in subset), and an A grade is **not** a security guarantee (a grade is an evidence record; plugins run inside your DSH process with your permissions).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp structure: two entry points (stdio process / DSH bundle row) merge into one handleRequest core, which reads the embedded data/attestations.json snapshot and fans out into three reply shapes (get_certification / list_certified / certification_spec)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp structure: two entry points (stdio process / DSH bundle row) merge into one handleRequest core, which reads the embedded data/attestations.json snapshot and fans out into three reply shapes (get_certification / list_certified / certification_spec)">
 </picture>
 
 ## Quick start
 
-![dsh-cert-mcp: real terminal run](docs/assets/dsh-cert-mcp-demo.gif)
+![dsh-cert-mcp: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

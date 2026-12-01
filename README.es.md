@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: un endpoint MCP de solo lectura que entrega al agente los grados de certificación, las fechas de instantánea y la evidencia en cinco dimensiones">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: un endpoint MCP de solo lectura que entrega al agente los grados de certificación, las fechas de instantánea y la evidencia en cinco dimensiones">
 </picture>
 
 # dsh-cert-mcp
@@ -42,11 +42,11 @@ Un servidor MCP de solo lectura: expone el registro de `dsh-plugin-certification
 Lo que deliberadamente no hace: no escribe, no ejecuta nada, no necesita credenciales y no decide si un plugin merece instalarse. Que no haya registro **no** significa que el plugin no esté certificado (el registro es un subconjunto opt-in), y un grado A **no** es una garantía de seguridad (un grado es un registro de evidencia; los plugins se ejecutan dentro de tu proceso DSH con tus permisos).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="estructura de dsh-cert-mcp: dos puntos de entrada (proceso stdio / fila de bundle DSH) se unen en un solo núcleo handleRequest, que lee la instantánea integrada data/attestations.json y se abre en tres formas de respuesta (get_certification / list_certified / certification_spec)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="estructura de dsh-cert-mcp: dos puntos de entrada (proceso stdio / fila de bundle DSH) se unen en un solo núcleo handleRequest, que lee la instantánea integrada data/attestations.json y se abre en tres formas de respuesta (get_certification / list_certified / certification_spec)">
 </picture>
 
-![dsh-cert-mcp: ejecución real de terminal](docs/assets/dsh-cert-mcp-demo.gif)
+![dsh-cert-mcp: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-cert-mcp-hero-zh-light.webp" width="100%" alt="dsh-cert-mcp：只读 MCP 端点，把认证等级、快照日期与五维证据交给 agent">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-zh-light.webp" width="100%" alt="dsh-cert-mcp：只读 MCP 端点，把认证等级、快照日期与五维证据交给 agent">
 </picture>
 
 # dsh-cert-mcp
@@ -39,7 +39,7 @@ dsh plugin --profile <name> add dsh-cert-mcp
 
 ## 它是什么
 
-![dsh-cert-mcp 真实终端运行](docs/assets/dsh-cert-mcp-demo.gif)
+![dsh-cert-mcp 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -48,8 +48,8 @@ dsh plugin --profile <name> add dsh-cert-mcp
 它刻意不做的事：不写文件、不执行代码、不需要凭据，也不判断某个插件“该不该装”。查不到记录**不等于**该插件未认证（注册表是自愿加入的子集），一个 A 级**不等于**安全保证（等级是证据记录；插件以你的权限跑在你自己的 DSH 进程里）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp 结构图：两个入口（stdio 进程 / DSH bundle row）汇入同一个 handleRequest 核，核读取内嵌的 data/attestations.json 快照，再分成三种回包（get_certification / list_certified / certification_spec）">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp 结构图：两个入口（stdio 进程 / DSH bundle row）汇入同一个 handleRequest 核，核读取内嵌的 data/attestations.json 快照，再分成三种回包（get_certification / list_certified / certification_spec）">
 </picture>
 
 ## 三步上手

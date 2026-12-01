@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-hero-en-dark.webp">
-  <img src="docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: एक read-only MCP endpoint जो agent को प्रमाणन ग्रेड, स्नैपशॉट तिथियाँ और पाँच-आयामी साक्ष्य देता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-hero-en-light.webp" width="100%" alt="dsh-cert-mcp: एक read-only MCP endpoint जो agent को प्रमाणन ग्रेड, स्नैपशॉट तिथियाँ और पाँच-आयामी साक्ष्य देता है">
 </picture>
 
 # dsh-cert-mcp
@@ -42,11 +42,11 @@ dsh plugin --profile <name> add dsh-cert-mcp
 जो यह जानबूझकर नहीं करता: कोई फ़ाइल नहीं लिखता, कुछ निष्पादित नहीं करता, क्रेडेंशियल नहीं माँगता, और यह तय नहीं करता कि कोई प्लगइन “इंस्टॉल करने योग्य” है या नहीं। रिकॉर्ड न मिलना **इसका अर्थ नहीं** कि प्लगइन प्रमाणित नहीं है (रजिस्ट्री opt-in उपसमुच्चय है), और A ग्रेड **सुरक्षा की गारंटी नहीं** है (ग्रेड साक्ष्य का रिकॉर्ड है; प्लगइन आपके DSH प्रोसेस में आपकी अनुमतियों के साथ चलते हैं)।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp संरचना: दो प्रवेश बिंदु (stdio प्रक्रिया / DSH bundle row) एक ही handleRequest कोर में मिलते हैं, जो अंतर्निहित data/attestations.json स्नैपशॉट पढ़ता है और तीन प्रतिक्रिया आकारों में खुलता है (get_certification / list_certified / certification_spec)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-flow-v5-light.svg" width="100%" alt="dsh-cert-mcp संरचना: दो प्रवेश बिंदु (stdio प्रक्रिया / DSH bundle row) एक ही handleRequest कोर में मिलते हैं, जो अंतर्निहित data/attestations.json स्नैपशॉट पढ़ता है और तीन प्रतिक्रिया आकारों में खुलता है (get_certification / list_certified / certification_spec)">
 </picture>
 
-![dsh-cert-mcp का असली टर्मिनल रन](docs/assets/dsh-cert-mcp-demo.gif)
+![dsh-cert-mcp का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-cert-mcp/main/docs/assets/dsh-cert-mcp-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 
