@@ -13,7 +13,7 @@ Current version `0.2.16`.
 
 Before recommending or installing a plugin, an agent can look up its certification record: the letter grade, the date it was measured, the five dimension results and whether a veto fired. Three read-only tools, one embedded snapshot, stdio transport — no writes, no code execution, no credentials.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#quick-start) · [Tools](#capabilities) · [Registry](#data-and-coverage) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
