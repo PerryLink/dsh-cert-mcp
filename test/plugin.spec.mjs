@@ -9,7 +9,9 @@ import assert from 'node:assert/strict'
 import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import * as plugin from '../src/plugin.js'
 import { TOOLS as MCP_TOOLS } from '../src/server.js'
 
@@ -21,9 +23,16 @@ const FIBER_PENDING = 0
 /** Mount the real registries, then this plugin. */
 async function mount() {
   const ctx = new Context()
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
+  await ctx.plugin(NativeToolRegistry)
   const fiber = await ctx.plugin(plugin)
+  for (let i = 0; i < 100 && ctx.get('tools') === undefined; i += 1) await new Promise(resolve => setTimeout(resolve, 10))
+  for (let i = 0; i < 100; i += 1) {
+    try { if (ctx.get('tools').get('get_certification') !== undefined) break } catch {}
+    await new Promise(resolve => setTimeout(resolve, 10))
+  }
   return { ctx, fiber }
 }
 
@@ -41,7 +50,7 @@ test('the entry carries no default export and survives the Loader unwrap', () =>
 
 test('mounting on a real ToolRuntime registers the three certification tools', async () => {
   const { ctx } = await mount()
-  const schemas = ctx.tools.schemas()
+  const schemas = ctx.get('tools').getAll()
   assert.deepEqual(schemas.map(schema => schema.name).sort(), [...TOOL_NAMES].sort())
   for (const schema of schemas) {
     assert.equal(typeof schema.description, 'string')
@@ -63,10 +72,10 @@ test('mounting on a real ToolRuntime registers the three certification tools', a
 
 test('disposing the fiber removes every tool it registered', async () => {
   const { ctx, fiber } = await mount()
-  assert.ok(ctx.tools.get('get_certification') !== undefined)
+  assert.ok(ctx.get('tools').get('get_certification') !== undefined)
   await fiber.dispose()
-  assert.deepEqual(ctx.tools.schemas(), [])
-  assert.equal(ctx.tools.get('get_certification'), undefined)
+  assert.deepEqual(ctx.get('tools').getAll(), [])
+  assert.equal(ctx.get('tools').get('get_certification'), undefined)
 })
 
 test('a context without the tools service parks the plugin in PENDING', () => {
@@ -80,7 +89,7 @@ test('a context without the tools service parks the plugin in PENDING', () => {
 
 test('execute forwards the caller abort signal into the registry fetch', async () => {
   const { ctx } = await mount()
-  const definition = ctx.tools.get('get_certification')
+  const definition = ctx.get('tools').get('get_certification')
   assert.ok(definition !== undefined)
 
   const realFetch = globalThis.fetch
