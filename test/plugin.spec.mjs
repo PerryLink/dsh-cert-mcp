@@ -10,6 +10,7 @@ import { Context } from '@deepseek-ai/cordis'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import * as plugin from '../src/plugin.js'
@@ -23,6 +24,9 @@ const FIBER_PENDING = 0
 /** Mount the real registries, then this plugin. */
 async function mount() {
   const ctx = new Context()
+  // 0.3.0: SessionProjectionRegistry injects `sessionData`, so the provider must
+  // load first; SystemPrompt then injects the registry, and ToolRuntime the prompt.
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
