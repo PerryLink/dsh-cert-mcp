@@ -7,6 +7,8 @@
 
 # dsh-cert-mcp
 
+Versão atual `0.2.20`.
+
 **Um endpoint MCP somente leitura que entrega ao agente os graus de certificação, as datas de snapshot e as evidências em cinco dimensões dos plugins de DSH.**
 
 Antes de recomendar ou instalar um plugin, o agente pode consultar o registro de certificação: o grau, a data em que foi medido, o resultado das cinco dimensões e se houve veto. Três ferramentas somente leitura, um snapshot embutido, transporte stdio — sem escritas, sem execução de código e sem credenciais.
@@ -94,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 Ele responde com uma linha:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.15"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.20"}}}
 ```
 
 Depois, `tools/list` devolve as três ferramentas.
