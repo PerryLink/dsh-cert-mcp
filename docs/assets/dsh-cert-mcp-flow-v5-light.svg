@@ -47,7 +47,7 @@
 <text x="448" y="418" fill="#4B67B4" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700">data source</text>
 <text x="448" y="449" fill="#14161d" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16.5" font-weight="700">data/attestations.json</text>
 <text x="448" y="477" fill="#4e5364" font-family="Segoe UI, Microsoft YaHei, ui-sans-serif, system-ui, sans-serif" font-size="14">embedded · specVersion v1</text>
-<text x="448" y="503" fill="#4e5364" font-family="Segoe UI, Microsoft YaHei, ui-sans-serif, system-ui, sans-serif" font-size="14">generatedAt 2026-11-01</text>
+<text x="448" y="503" fill="#4e5364" font-family="Segoe UI, Microsoft YaHei, ui-sans-serif, system-ui, sans-serif" font-size="14">generatedAt 2026-12-14</text>
 <text x="448" y="530" fill="#8b90a2" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">≤1/5min · 10s · fallback</text>
 <g filter="url(#soft)"><rect x="740" y="146" width="320" height="134" rx="18" fill="#ffffff" stroke="#e3e0ee"/></g>
 <text x="760" y="178" fill="#16a34a" font-family="Consolas, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">get_certification</text>

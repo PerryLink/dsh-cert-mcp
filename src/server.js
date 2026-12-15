@@ -16,7 +16,20 @@ const REFRESH_MS = 5 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 
 let registry = null
-let lastFetch = 0
+let lastRefreshAttempt = 0
+let refreshInFlight = null
+
+/** Whether a parsed value has the registry shape every tool call relies on. */
+export function isRegistry(value) {
+  return value !== null
+    && typeof value === 'object'
+    && !Array.isArray(value)
+    && Array.isArray(value.entries)
+    && value.entries.every((entry) => entry !== null
+      && typeof entry === 'object'
+      && !Array.isArray(entry)
+      && typeof entry.repo === 'string')
+}
 
 const SPEC = `dsh-plugin-certification spec v1 evaluates a DSH plugin on five dimensions:
 
@@ -39,27 +52,44 @@ async function loadRegistry(force = false, caller) {
   if (!registry) {
     const dataUrl = new URL('../data/attestations.json', import.meta.url)
     try {
-      registry = JSON.parse(await readFile(dataUrl, 'utf8'))
+      const parsed = JSON.parse(await readFile(dataUrl, 'utf8'))
+      registry = isRegistry(parsed) ? parsed : { specVersion: 'v1', generatedAt: null, entries: [] }
     } catch {
       registry = { specVersion: 'v1', generatedAt: null, entries: [] }
     }
   }
-  if (force || Date.now() - lastFetch > REFRESH_MS) {
-    const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS)
-    try {
-      const res = await fetch(REGISTRY_URL, {
-        headers: { 'user-agent': 'dsh-cert-mcp' },
-        // A caller abort (tool cancellation) and the request timeout both have to
-        // reach the socket; the embedded snapshot covers an aborted refresh.
-        signal: caller ? AbortSignal.any([caller, timeout]) : timeout,
-      })
-      if (res.ok) {
-        registry = await res.json()
-        lastFetch = Date.now()
+  const due = force || Date.now() - lastRefreshAttempt > REFRESH_MS
+  if (due && refreshInFlight === null) {
+    lastRefreshAttempt = Date.now()
+    refreshInFlight = (async () => {
+      const timeout = AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      try {
+        const res = await fetch(REGISTRY_URL, {
+          headers: { 'user-agent': 'dsh-cert-mcp' },
+          // A caller abort (tool cancellation) and the request timeout both have to
+          // reach the socket; the embedded snapshot covers an aborted refresh.
+          signal: caller ? AbortSignal.any([caller, timeout]) : timeout,
+        })
+        if (res.ok) {
+          const parsed = await res.json()
+          // Refresh opportunistically, but never replace a usable snapshot with a
+          // malformed one: every lookup tool assumes `entries` is an array.
+          if (isRegistry(parsed)) registry = parsed
+        }
+      } catch {
+        // keep the embedded snapshot; the registry repo may be unreachable
       }
-    } catch {
-      // keep the embedded snapshot; the registry repo may be unreachable
+    })()
+    try {
+      await refreshInFlight
+    } finally {
+      refreshInFlight = null
     }
+  } else if (refreshInFlight !== null) {
+    // A concurrent lookup shares the in-flight refresh instead of starting a
+    // second request. lastRefreshAttempt already throttles retries after a
+    // failure, so an offline host does not block every tool call for 10 s.
+    await refreshInFlight
   }
   return registry
 }
@@ -153,7 +183,7 @@ export const TOOLS = [
     name: 'certification_spec',
     title: 'Explain the certification spec',
     description:
-      'Return the dsh-plugin-certification specification document, version 1: the five graded dimensions, the grade scale from A to F, and the veto rule that can override a grade. ' +
+      'Return the dsh-plugin-certification specification document, version 1: the five graded dimensions, the grade scale from A to D, and the veto rule that can override a grade. ' +
       'Use this to interpret a grade you have already read - for example to learn why a record was vetoed, or what a dimension actually measures. ' +
       'Use list_certified or get_certification instead when you want a specific plugin\'s data rather than the rules behind it. ' +
       'Read-only: the document is compiled into the server, takes no parameters, performs no writes and needs no credentials. The same document is returned on every call.',

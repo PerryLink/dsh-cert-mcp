@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **A read-only MCP endpoint that hands DSH plugin certification grades, snapshot dates and five-dimension evidence to an agent.**
 
@@ -18,7 +18,7 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#quick-start) · [Tools](#capabilities) · [Registry](#data-and-coverage) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-cert-mcp?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-cert-mcp)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-cert-mcp/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-cert-mcp/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility)
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 It answers with one line:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.20"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
 ```
 
 A `tools/list` call then returns the three tools.
@@ -156,16 +156,16 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-11-01",
+  "snapshot": "2026-12-14",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
-    "supplyChain": { "result": "pass", "score": 4.1, "evidence": "…" },
+    "supplyChain": { "result": "pass", "score": 5.0, "evidence": "…" },
     "releaseIntegrity": { "result": "pass", "evidence": "…" },
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited at 0.15.0 on 2026-11-01; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **Output**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-11-01.
+No certification record for nobody/nothing in registry snapshot 2026-12-14.
 ~~~
 
 *Observed from `src/server.js:191-199`; a miss says so plainly and never guesses a grade.*
@@ -200,7 +200,7 @@ The registry is an **opt-in subset** of `dsh-plugin-certification`: a repository
 
 - **No record ≠ uncertified.** A missing record says the registry does not hold that repository; it does not say the plugin was never assessed, and it certainly does not say anything is wrong with it.
 - **Count ≠ ecosystem coverage.** A short `list_certified` reply is not evidence that few plugins were assessed; the registry does not record how many candidates exist, so no “N of M” denominator is offered here — that number would be invented.
-- **A single-entry list carries no statistical meaning.** The bundled snapshot holds exactly one entry (`PerryLink/dsh-auto-review`, grade A, snapshot 2026-11-01, and `selfAssessed: true` — the assessor and the plugin author are the same maintainer, so this is not independent third-party certification). One grade describes that one repository; rankable comparison only becomes possible once the registry holds many.
+- **A single-entry list carries no statistical meaning.** The bundled snapshot holds exactly one entry (`PerryLink/dsh-auto-review`, grade A, snapshot 2026-12-14, and `selfAssessed: true` — the assessor and the plugin author are the same maintainer, so this is not independent third-party certification). One grade describes that one repository; rankable comparison only becomes possible once the registry holds many.
 - **The snapshot date is the certification repo's fact.** `data/attestations.json` is synced byte-for-byte from `dsh-plugin-certification` (`schema: dsh-attestation-registry/1`, `specVersion: v1`); that repository owns the schedule and the gate. This server only carries the data.
 
 Every `list_certified` reply carries a `coverage` object (`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`) that travels with the numbers, so an agent reading only the tool output cannot mistake the count for ecosystem coverage.
@@ -245,9 +245,9 @@ It follows the public registry. That date is the certification repo's fact, not 
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; development and tests run against `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.2.2-rc.1 |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; development and tests run against `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.1 |
 | Node | `^22.19.0 \|\| >=24.9.0` (`engines.node` in `package.json`) |
-| Peer | `@deepseek-ai/cordis` `^4.0.2`. The bundle half additionally needs the `tools` service at runtime; the stdio half needs nothing but Node. |
+| Peer | `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.4`. The bundle half additionally needs the `tools` service at runtime; the stdio half needs nothing but Node. |
 | MCP | Protocol version `2024-11-05`, `tools` capability only, stdio transport |
 | Runtime dependencies | None — `package.json` declares no `dependencies` |
 

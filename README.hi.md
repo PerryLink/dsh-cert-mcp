@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-वर्तमान संस्करण `0.2.20`।
+वर्तमान संस्करण `0.2.21`।
 
 **एक read-only MCP endpoint जो DSH प्लगइन के प्रमाणन ग्रेड, स्नैपशॉट तिथियाँ और पाँच-आयामी साक्ष्य agent तक पहुँचाता है।**
 
@@ -18,7 +18,7 @@
 [इंस्टॉल](#त्वरित-शुरुआत) · [टूल](#क्षमताएँ) · [रजिस्ट्री](#डेटा-और-कवरेज) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#अनुकूलता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#अनुकूलता)
 [![npm](https://img.shields.io/npm/v/dsh-cert-mcp?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-cert-mcp)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-cert-mcp/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-cert-mcp/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#अनुकूलता)
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 यह एक पंक्ति में उत्तर देता है:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.20"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
 ```
 
 इसके बाद `tools/list` तीनों टूल दिखाता है।
@@ -156,16 +156,16 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-11-01",
+  "snapshot": "2026-12-14",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
-    "supplyChain": { "result": "pass", "score": 4.1, "evidence": "…" },
+    "supplyChain": { "result": "pass", "score": 5.0, "evidence": "…" },
     "releaseIntegrity": { "result": "pass", "evidence": "…" },
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited at 0.15.0 on 2026-11-01; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **आउटपुट**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-11-01.
+No certification record for nobody/nothing in registry snapshot 2026-12-14.
 ~~~
 
 *`src/server.js:191-199` से मापा गया; रिकॉर्ड न मिलने पर यह साफ़ कहता है और ग्रेड का अनुमान नहीं लगाता।*
@@ -200,7 +200,7 @@ No certification record for nobody/nothing in registry snapshot 2026-11-01.
 
 - **रिकॉर्ड न होना ≠ प्रमाणित न होना।** रिकॉर्ड न मिलने का अर्थ केवल यह है कि रजिस्ट्री में वह रिपॉज़िटरी नहीं है; इसका अर्थ यह नहीं कि उसका मूल्यांकन नहीं हुआ, और यह भी नहीं कि उसमें कोई समस्या है।
 - **संख्या ≠ पारिस्थितिकी कवरेज।** `list_certified` का छोटा उत्तर प्रमाण नहीं है कि बहुत कम प्लगइन मूल्यांकित हुए; रजिस्ट्री यह दर्ज नहीं करती कि कुल कितने उम्मीदवार हैं, इसलिए यहाँ कोई “N में से M” हरफ़ नहीं दिया जाता — वह संख्या गढ़ी हुई होगी।
-- **एक-प्रविष्टि सूची का कोई सांख्यिकीय अर्थ नहीं।** अंतर्निहित स्नैपशॉट में ठीक एक रिकॉर्ड है (`PerryLink/dsh-auto-review`, ग्रेड A, स्नैपशॉट 2026-11-01 और `selfAssessed: true` — मूल्यांकनकर्ता और प्लगइन लेखक एक ही मेंटेनर हैं, इसलिए यह स्वतंत्र तृतीय-पक्ष प्रमाणन नहीं है)। एक ग्रेड उसी एक रिपॉज़िटरी का वर्णन करता है; क्रमबद्ध तुलना तभी संभव है जब रजिस्ट्री बड़ी हो।
+- **एक-प्रविष्टि सूची का कोई सांख्यिकीय अर्थ नहीं।** अंतर्निहित स्नैपशॉट में ठीक एक रिकॉर्ड है (`PerryLink/dsh-auto-review`, ग्रेड A, स्नैपशॉट 2026-12-14 और `selfAssessed: true` — मूल्यांकनकर्ता और प्लगइन लेखक एक ही मेंटेनर हैं, इसलिए यह स्वतंत्र तृतीय-पक्ष प्रमाणन नहीं है)। एक ग्रेड उसी एक रिपॉज़िटरी का वर्णन करता है; क्रमबद्ध तुलना तभी संभव है जब रजिस्ट्री बड़ी हो।
 - **स्नैपशॉट तिथि प्रमाणन रिपॉज़िटरी का तथ्य है।** `data/attestations.json` `dsh-plugin-certification` से बाइट-दर-बाइट सिंक होता है (`schema: dsh-attestation-registry/1`, `specVersion: v1`); अनुसूची और गेट उसी रिपॉज़िटरी के हैं। यह सर्वर केवल डेटा ढोता है।
 
 हर `list_certified` उत्तर के साथ एक `coverage` ऑब्जेक्ट आता है (`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`) जो संख्याओं के साथ चलता है, ताकि केवल टूल आउटपुट पढ़ने वाला agent संख्या को पारिस्थितिकी कवरेज न समझे।
@@ -245,9 +245,9 @@ No certification record for nobody/nothing in registry snapshot 2026-11-01.
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; विकास और परीक्षण `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.2.2-rc.1 पर चलते हैं |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; विकास और परीक्षण `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.1 पर चलते हैं |
 | Node | `^22.19.0 \|\| >=24.9.0` (`package.json` में `engines.node`) |
-| Peer | `@deepseek-ai/cordis` `^4.0.2`. bundle आधे हिस्से को रनटाइम पर `tools` सेवा भी चाहिए; stdio आधे हिस्से को Node के अलावा कुछ नहीं चाहिए। |
+| Peer | `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.4`. bundle आधे हिस्से को रनटाइम पर `tools` सेवा भी चाहिए; stdio आधे हिस्से को Node के अलावा कुछ नहीं चाहिए। |
 | MCP | प्रोटोकॉल संस्करण `2024-11-05`, केवल `tools` क्षमता, stdio ट्रांसपोर्ट |
 | रनटाइम निर्भरताएँ | कोई नहीं — `package.json` में `dependencies` नहीं है |
 

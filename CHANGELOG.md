@@ -36,6 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-15
+
+### Fixed
+
+- Certification registry snapshot 2026-12-14 (score 5.0), README/hero/flow sync, and audit fixes; peer ranges and docs aligned.
+
 ### Fixed
 
 - Docs: the five READMEs now state the current version (`0.2.20`) and the initialize example reply shows `serverInfo.version` 0.2.20 instead of the stale 0.2.15; the Chinese and English version lines said 0.2.16 and the Spanish, Portuguese and Hindi READMEs carried no version line at all.

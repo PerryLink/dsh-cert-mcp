@@ -14,10 +14,18 @@ for await (const line of rl) {
   } catch {
     continue // ignore malformed frames
   }
+  if (req === null || typeof req !== 'object' || Array.isArray(req)) {
+    process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } })}\n`)
+    continue
+  }
+  const hasId = Object.prototype.hasOwnProperty.call(req, 'id')
   try {
     const res = await handleRequest(req)
-    if (res !== null) process.stdout.write(`${JSON.stringify(res)}\n`)
+    // JSON-RPC notifications carry no id and must not receive a response.
+    if (res !== null && hasId) process.stdout.write(`${JSON.stringify(res)}\n`)
   } catch (error) {
-    process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', id: req.id ?? null, error: { code: -32603, message: String(error?.message ?? error) } })}\n`)
+    if (hasId) {
+      process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', id: req.id ?? null, error: { code: -32603, message: String(error?.message ?? error) } })}\n`)
+    }
   }
 }

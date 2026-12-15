@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **一个只读 MCP 端点：把 DSH 插件的认证等级、快照日期与五维证据交给 agent。**
 
@@ -18,7 +18,7 @@
 [安装](#三步上手) · [工具](#核心能力) · [注册表](#数据与覆盖度) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-cert-mcp?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-cert-mcp)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-cert-mcp/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-cert-mcp/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 应看到一行回答：
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.20"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
 ```
 
 再发 `tools/list` 应看到三件工具。
@@ -156,16 +156,16 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-11-01",
+  "snapshot": "2026-12-14",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
-    "supplyChain": { "result": "pass", "score": 4.1, "evidence": "…" },
+    "supplyChain": { "result": "pass", "score": 5.0, "evidence": "…" },
     "releaseIntegrity": { "result": "pass", "evidence": "…" },
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited at 0.15.0 on 2026-11-01; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **返回**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-11-01.
+No certification record for nobody/nothing in registry snapshot 2026-12-14.
 ~~~
 
 *实测自 `src/server.js:191-199`；查不到就明确说查不到，不猜等级。*
@@ -200,7 +200,7 @@ No certification record for nobody/nothing in registry snapshot 2026-11-01.
 
 - **查不到 ≠ 未认证。** 记录不存在只说明注册表里没有它，不说明它没被评估过，更不说明它有问题。
 - **条数 ≠ 生态覆盖率。** `list_certified` 只返回很少几行，不代表被评估的插件很少；注册表不记录候选总数，所以这里刻意不给任何“N / M”式的分母——那会是编的。
-- **单条列表没有统计意义。** 随包快照此刻只有 1 条（`PerryLink/dsh-auto-review`，grade A，快照 2026-11-01，且 `selfAssessed: true`——评估者与插件作者是同一维护者，不是独立第三方认证）；一个等级只描述那一个仓，跨插件可排序的比较要等注册表积累起来。
+- **单条列表没有统计意义。** 随包快照此刻只有 1 条（`PerryLink/dsh-auto-review`，grade A，快照 2026-12-14，且 `selfAssessed: true`——评估者与插件作者是同一维护者，不是独立第三方认证）；一个等级只描述那一个仓，跨插件可排序的比较要等注册表积累起来。
 - **快照日期是认证仓的事实。** `data/attestations.json` 与 `dsh-plugin-certification` 逐字节同步（`schema: dsh-attestation-registry/1`、`specVersion: v1`），刷新节奏与门禁都由那边负责；本 server 只负责搬运。
 
 每一次 `list_certified` 回复都带一个 `coverage` 对象（`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`），把上面几条随数值一起发出去，因此只看工具输出的 agent 不会把条数误当成生态覆盖率。
@@ -245,9 +245,9 @@ No certification record for nobody/nothing in registry snapshot 2026-11-01.
 
 | 方面 | 状态 |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh`：`>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`；开发与测试跑在 `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.2.2-rc.1 上 |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；开发与测试跑在 `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.1 上 |
 | Node | `^22.19.0 \|\| >=24.9.0`（`package.json` 的 `engines.node`） |
-| peer | `@deepseek-ai/cordis` `^4.0.2`。bundle 半边运行时还需要 `tools` 服务；stdio 半边除 Node 外什么都不需要。 |
+| peer | `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.4`。bundle 半边运行时还需要 `tools` 服务；stdio 半边除 Node 外什么都不需要。 |
 | MCP | 协议版本 `2024-11-05`，只声明 `tools` 能力，stdio 传输 |
 | 运行时依赖 | 无——`package.json` 里没有 `dependencies` 字段 |
 

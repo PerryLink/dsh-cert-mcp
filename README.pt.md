@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-Versão atual `0.2.20`.
+Versão atual `0.2.21`.
 
 **Um endpoint MCP somente leitura que entrega ao agente os graus de certificação, as datas de snapshot e as evidências em cinco dimensões dos plugins de DSH.**
 
@@ -18,7 +18,7 @@ Antes de recomendar ou instalar um plugin, o agente pode consultar o registro de
 [Instalação](#início-rápido) · [Ferramentas](#capacidades) · [Registro](#dados-e-cobertura) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-cert-mcp?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-cert-mcp)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-cert-mcp/smoke.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-cert-mcp/actions/workflows/smoke.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 Ele responde com uma linha:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.20"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
 ```
 
 Depois, `tools/list` devolve as três ferramentas.
@@ -156,16 +156,16 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-11-01",
+  "snapshot": "2026-12-14",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
-    "supplyChain": { "result": "pass", "score": 4.1, "evidence": "…" },
+    "supplyChain": { "result": "pass", "score": 5.0, "evidence": "…" },
     "releaseIntegrity": { "result": "pass", "evidence": "…" },
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited at 0.15.0 on 2026-11-01; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **Saída**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-11-01.
+No certification record for nobody/nothing in registry snapshot 2026-12-14.
 ~~~
 
 *Observado em `src/server.js:191-199`; quando não há registro, ele diz isso sem inventar um grau.*
@@ -200,7 +200,7 @@ O registro é um **subconjunto opt-in** de `dsh-plugin-certification`: um reposi
 
 - **Sem registro ≠ sem certificação.** A ausência de registro só diz que o registro público não o contém; não diz que o plugin nunca foi avaliado nem que haja algo errado com ele.
 - **Quantidade ≠ cobertura do ecossistema.** Uma resposta curta de `list_certified` não prova que poucos plugins foram avaliados; o registro não guarda quantos candidatos existem, então aqui não se oferece denominador «N de M» — esse número seria inventado.
-- **Uma lista de um item não tem significado estatístico.** O snapshot embutido tem exatamente um registro (`PerryLink/dsh-auto-review`, grau A, snapshot 2026-11-01 e `selfAssessed: true` — quem avalia e o autor do plugin são o mesmo mantenedor, então não é certificação independente). Um grau descreve aquele repositório; comparação ordenável só existe quando o registro cresce.
+- **Uma lista de um item não tem significado estatístico.** O snapshot embutido tem exatamente um registro (`PerryLink/dsh-auto-review`, grau A, snapshot 2026-12-14 e `selfAssessed: true` — quem avalia e o autor do plugin são o mesmo mantenedor, então não é certificação independente). Um grau descreve aquele repositório; comparação ordenável só existe quando o registro cresce.
 - **A data do snapshot é um fato do repositório de certificação.** `data/attestations.json` é sincronizado byte a byte de `dsh-plugin-certification` (`schema: dsh-attestation-registry/1`, `specVersion: v1`); aquele repositório é dono do calendário e do portão de qualidade. Este servidor apenas transporta os dados.
 
 Toda resposta de `list_certified` leva um objeto `coverage` (`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`) que viaja junto aos números, de modo que um agente que lê apenas a saída não confunda a contagem com cobertura do ecossistema.
@@ -245,9 +245,9 @@ Segue o registro público. Essa data é um fato do repositório de certificaçã
 
 | Superfície | Estado |
 |---|---|
-| Harness | `dsh-v0.2.2-rc.4`（2026-11-18）；`engines.dsh`: `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0`; o desenvolvimento e os testes rodam contra `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.2.2-rc.1 |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o desenvolvimento e os testes rodam contra `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.1 |
 | Node | `^22.19.0 \|\| >=24.9.0` (`engines.node` no `package.json`) |
-| Peer | `@deepseek-ai/cordis` `^4.0.2`. A metade bundle ainda precisa do serviço `tools` em execução; a metade stdio não precisa de nada além do Node. |
+| Peer | `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.4`. A metade bundle ainda precisa do serviço `tools` em execução; a metade stdio não precisa de nada além do Node. |
 | MCP | Versão de protocolo `2024-11-05`, apenas a capacidade `tools`, transporte stdio |
 | Dependências de execução | Nenhuma — o `package.json` não declara `dependencies` |
 

@@ -38,14 +38,24 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets")
 
-FONT_CJK = r"C:\Windows\Fonts\msyh.ttc"
-FONT_CJK_BOLD = r"C:\Windows\Fonts\msyhbd.ttc"
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
-FONT_EN = r"C:\Windows\Fonts\segoeui.ttf"
-FONT_EN_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
-for _p in (FONT_CJK, FONT_CJK_BOLD, FONT_MONO, FONT_EN, FONT_EN_BOLD):
-    if not os.path.exists(_p):
-        sys.exit(f"FATAL: font missing: {_p}")
+# Windows fonts on the author machine; the same files are visible under /mnt/c on WSL.
+FONT_DIRS = [os.environ.get("CERT_FONT_DIR"), r"C:\Windows\Fonts", "/mnt/c/Windows/Fonts"]
+
+
+def _font(name: str) -> str:
+    for _dir in FONT_DIRS:
+        if _dir:
+            _p = os.path.join(_dir, name)
+            if os.path.exists(_p):
+                return _p
+    sys.exit(f"FATAL: font missing: {name} (looked in {FONT_DIRS})")
+
+
+FONT_CJK = _font("msyh.ttc")
+FONT_CJK_BOLD = _font("msyhbd.ttc")
+FONT_MONO = _font("consola.ttf")
+FONT_EN = _font("segoeui.ttf")
+FONT_EN_BOLD = _font("segoeuib.ttf")
 
 # Family palette + the page backgrounds the task fixes for this family.
 SKIN = {
@@ -151,7 +161,7 @@ FRAME_LINES = [
 DIMENSIONS = [
     ("manifest", "pass"),
     ("buildHygiene", "pass"),
-    ("supplyChain", "pass 4.1"),
+    ("supplyChain", "pass 5.0"),
     ("releaseIntegrity", "pass"),
     ("installSmoke", "ok"),
 ]
@@ -320,7 +330,7 @@ def hero(lang: str, skin: str) -> None:
     d.text((x0 + 26, 458), H["grade_cap"], font=font(13, "mono"), fill=ink(skin, "faint"))
     d.text((x0 + 124, 370), H["snapshot_cap"], font=font(13, "mono"),
            fill=ink(skin, "faint"))
-    d.text((x0 + 124, 392), "2026-11-01", font=font(20, "mono"), fill=ink(skin, "text"))
+    d.text((x0 + 124, 392), "2026-12-14", font=font(20, "mono"), fill=ink(skin, "text"))
     d.text((x0 + 124, 432), H["veto"], font=font(15, "mono"), fill=ink(skin, "sub"))
     d.line([x0 + 288, 356, x0 + 288, 500], fill=ink(skin, "grid"), width=2)
 
@@ -332,7 +342,7 @@ def hero(lang: str, skin: str) -> None:
         d.text((dim_x + 20, y), name, font=font(15, "mono"), fill=ink(skin, "text"))
         vw = width(value, 13, "mono")
         d.text((x1 - 24 - vw, y + 2), value, font=font(13, "mono"),
-               fill=ink(skin, "accent2" if value != "pass 4.1" else "sub"))
+               fill=ink(skin, "accent2" if value != "pass 5.0" else "sub"))
 
     name = f"dsh-cert-mcp-hero-{lang}-{skin}.webp"
     img.save(os.path.join(OUT, name), "WEBP", quality=92, method=6)
@@ -390,7 +400,7 @@ FLOW_TEXT = {
     "core_lines": ["src/server.js · one switch", "unknown method → -32601"],
     "data_tag": "data source",
     "data_title": "data/attestations.json",
-    "data_lines": ["embedded · specVersion v1", "generatedAt 2026-11-01"],
+    "data_lines": ["embedded · specVersion v1", "generatedAt 2026-12-14"],
     "data_foot": "≤1/5min · 10s · fallback",
     "data_edge": "loadRegistry",
     "foot1": "read-only: no writes, no code execution, no credentials",
