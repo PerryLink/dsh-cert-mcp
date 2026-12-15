@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-Versão atual `0.2.21`.
+Versão atual `0.2.22`.
 
 **Um endpoint MCP somente leitura que entrega ao agente os graus de certificação, as datas de snapshot e as evidências em cinco dimensões dos plugins de DSH.**
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 Ele responde com uma linha:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.22"}}}
 ```
 
 Depois, `tools/list` devolve as três ferramentas.
@@ -156,7 +156,7 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-12-14",
+  "snapshot": "2026-12-15",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
@@ -165,7 +165,7 @@ get_certification
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-15; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **Saída**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-12-14.
+No certification record for nobody/nothing in registry snapshot 2026-12-15.
 ~~~
 
 *Observado em `src/server.js:191-199`; quando não há registro, ele diz isso sem inventar um grau.*
@@ -200,7 +200,7 @@ O registro é um **subconjunto opt-in** de `dsh-plugin-certification`: um reposi
 
 - **Sem registro ≠ sem certificação.** A ausência de registro só diz que o registro público não o contém; não diz que o plugin nunca foi avaliado nem que haja algo errado com ele.
 - **Quantidade ≠ cobertura do ecossistema.** Uma resposta curta de `list_certified` não prova que poucos plugins foram avaliados; o registro não guarda quantos candidatos existem, então aqui não se oferece denominador «N de M» — esse número seria inventado.
-- **Uma lista de um item não tem significado estatístico.** O snapshot embutido tem exatamente um registro (`PerryLink/dsh-auto-review`, grau A, snapshot 2026-12-14 e `selfAssessed: true` — quem avalia e o autor do plugin são o mesmo mantenedor, então não é certificação independente). Um grau descreve aquele repositório; comparação ordenável só existe quando o registro cresce.
+- **Uma lista de um item não tem significado estatístico.** O snapshot embutido tem exatamente um registro (`PerryLink/dsh-auto-review`, grau A, snapshot 2026-12-15 e `selfAssessed: true` — quem avalia e o autor do plugin são o mesmo mantenedor, então não é certificação independente). Um grau descreve aquele repositório; comparação ordenável só existe quando o registro cresce.
 - **A data do snapshot é um fato do repositório de certificação.** `data/attestations.json` é sincronizado byte a byte de `dsh-plugin-certification` (`schema: dsh-attestation-registry/1`, `specVersion: v1`); aquele repositório é dono do calendário e do portão de qualidade. Este servidor apenas transporta os dados.
 
 Toda resposta de `list_certified` leva um objeto `coverage` (`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`) que viaja junto aos números, de modo que um agente que lê apenas a saída não confunda a contagem com cobertura do ecossistema.

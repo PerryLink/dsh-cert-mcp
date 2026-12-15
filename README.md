@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-当前版本 `0.2.21`。
+当前版本 `0.2.22`。
 
 **一个只读 MCP 端点：把 DSH 插件的认证等级、快照日期与五维证据交给 agent。**
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 应看到一行回答：
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.22"}}}
 ```
 
 再发 `tools/list` 应看到三件工具。
@@ -156,7 +156,7 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-12-14",
+  "snapshot": "2026-12-15",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
@@ -165,7 +165,7 @@ get_certification
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-15; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **返回**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-12-14.
+No certification record for nobody/nothing in registry snapshot 2026-12-15.
 ~~~
 
 *实测自 `src/server.js:191-199`；查不到就明确说查不到，不猜等级。*
@@ -200,7 +200,7 @@ No certification record for nobody/nothing in registry snapshot 2026-12-14.
 
 - **查不到 ≠ 未认证。** 记录不存在只说明注册表里没有它，不说明它没被评估过，更不说明它有问题。
 - **条数 ≠ 生态覆盖率。** `list_certified` 只返回很少几行，不代表被评估的插件很少；注册表不记录候选总数，所以这里刻意不给任何“N / M”式的分母——那会是编的。
-- **单条列表没有统计意义。** 随包快照此刻只有 1 条（`PerryLink/dsh-auto-review`，grade A，快照 2026-12-14，且 `selfAssessed: true`——评估者与插件作者是同一维护者，不是独立第三方认证）；一个等级只描述那一个仓，跨插件可排序的比较要等注册表积累起来。
+- **单条列表没有统计意义。** 随包快照此刻只有 1 条（`PerryLink/dsh-auto-review`，grade A，快照 2026-12-15，且 `selfAssessed: true`——评估者与插件作者是同一维护者，不是独立第三方认证）；一个等级只描述那一个仓，跨插件可排序的比较要等注册表积累起来。
 - **快照日期是认证仓的事实。** `data/attestations.json` 与 `dsh-plugin-certification` 逐字节同步（`schema: dsh-attestation-registry/1`、`specVersion: v1`），刷新节奏与门禁都由那边负责；本 server 只负责搬运。
 
 每一次 `list_certified` 回复都带一个 `coverage` 对象（`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`），把上面几条随数值一起发出去，因此只看工具输出的 agent 不会把条数误当成生态覆盖率。

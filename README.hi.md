@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-वर्तमान संस्करण `0.2.21`।
+वर्तमान संस्करण `0.2.22`।
 
 **एक read-only MCP endpoint जो DSH प्लगइन के प्रमाणन ग्रेड, स्नैपशॉट तिथियाँ और पाँच-आयामी साक्ष्य agent तक पहुँचाता है।**
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 यह एक पंक्ति में उत्तर देता है:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.21"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.22"}}}
 ```
 
 इसके बाद `tools/list` तीनों टूल दिखाता है।
@@ -156,7 +156,7 @@ get_certification
   "repo": "PerryLink/dsh-auto-review",
   "grade": "A",
   "specVersion": "v1",
-  "snapshot": "2026-12-14",
+  "snapshot": "2026-12-15",
   "dimensions": {
     "manifest": { "result": "pass", "evidence": "…" },
     "buildHygiene": { "result": "pass", "evidence": "…" },
@@ -165,7 +165,7 @@ get_certification
     "installSmoke": { "result": "ok", "evidence": "…" }
   },
   "veto": null,
-  "notes": "Re-audited on 2026-12-14; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
+  "notes": "Re-audited on 2026-12-15; grade A retained. … Self-assessed: the certifier and the plugin author are the same maintainer …",
   "selfAssessed": true,
   "assessor": "PerryLink (maintainer; same party as the plugin author)"
 }
@@ -184,7 +184,7 @@ get_certification
 **आउटपुट**
 
 ~~~text
-No certification record for nobody/nothing in registry snapshot 2026-12-14.
+No certification record for nobody/nothing in registry snapshot 2026-12-15.
 ~~~
 
 *`src/server.js:191-199` से मापा गया; रिकॉर्ड न मिलने पर यह साफ़ कहता है और ग्रेड का अनुमान नहीं लगाता।*
@@ -200,7 +200,7 @@ No certification record for nobody/nothing in registry snapshot 2026-12-14.
 
 - **रिकॉर्ड न होना ≠ प्रमाणित न होना।** रिकॉर्ड न मिलने का अर्थ केवल यह है कि रजिस्ट्री में वह रिपॉज़िटरी नहीं है; इसका अर्थ यह नहीं कि उसका मूल्यांकन नहीं हुआ, और यह भी नहीं कि उसमें कोई समस्या है।
 - **संख्या ≠ पारिस्थितिकी कवरेज।** `list_certified` का छोटा उत्तर प्रमाण नहीं है कि बहुत कम प्लगइन मूल्यांकित हुए; रजिस्ट्री यह दर्ज नहीं करती कि कुल कितने उम्मीदवार हैं, इसलिए यहाँ कोई “N में से M” हरफ़ नहीं दिया जाता — वह संख्या गढ़ी हुई होगी।
-- **एक-प्रविष्टि सूची का कोई सांख्यिकीय अर्थ नहीं।** अंतर्निहित स्नैपशॉट में ठीक एक रिकॉर्ड है (`PerryLink/dsh-auto-review`, ग्रेड A, स्नैपशॉट 2026-12-14 और `selfAssessed: true` — मूल्यांकनकर्ता और प्लगइन लेखक एक ही मेंटेनर हैं, इसलिए यह स्वतंत्र तृतीय-पक्ष प्रमाणन नहीं है)। एक ग्रेड उसी एक रिपॉज़िटरी का वर्णन करता है; क्रमबद्ध तुलना तभी संभव है जब रजिस्ट्री बड़ी हो।
+- **एक-प्रविष्टि सूची का कोई सांख्यिकीय अर्थ नहीं।** अंतर्निहित स्नैपशॉट में ठीक एक रिकॉर्ड है (`PerryLink/dsh-auto-review`, ग्रेड A, स्नैपशॉट 2026-12-15 और `selfAssessed: true` — मूल्यांकनकर्ता और प्लगइन लेखक एक ही मेंटेनर हैं, इसलिए यह स्वतंत्र तृतीय-पक्ष प्रमाणन नहीं है)। एक ग्रेड उसी एक रिपॉज़िटरी का वर्णन करता है; क्रमबद्ध तुलना तभी संभव है जब रजिस्ट्री बड़ी हो।
 - **स्नैपशॉट तिथि प्रमाणन रिपॉज़िटरी का तथ्य है।** `data/attestations.json` `dsh-plugin-certification` से बाइट-दर-बाइट सिंक होता है (`schema: dsh-attestation-registry/1`, `specVersion: v1`); अनुसूची और गेट उसी रिपॉज़िटरी के हैं। यह सर्वर केवल डेटा ढोता है।
 
 हर `list_certified` उत्तर के साथ एक `coverage` ऑब्जेक्ट आता है (`certified` / `subset` / `scope` / `representative` / `registry` / `generatedAt`) जो संख्याओं के साथ चलता है, ताकि केवल टूल आउटपुट पढ़ने वाला agent संख्या को पारिस्थितिकी कवरेज न समझे।

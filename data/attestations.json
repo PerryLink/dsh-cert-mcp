@@ -1,38 +1,38 @@
 {
   "schema": "dsh-attestation-registry/1",
   "specVersion": "v1",
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "entries": [
     {
       "repo": "PerryLink/dsh-auto-review",
       "grade": "A",
       "specVersion": "v1",
-      "snapshot": "2026-12-14",
+      "snapshot": "2026-12-15",
       "dimensions": {
         "manifest": {
           "result": "pass",
-          "evidence": "dsh.bundle manifest + Apache-2.0 + five-language READMEs + aligned keywords/topics + engines declared; npm 0.15.6 (engines.dsh >=0.2.2-0 <0.3.0) and repo HEAD v0.15.12 (engines.dsh >=0.2.2-0 <0.4.0-0) inspected 2026-12-14"
+          "evidence": "dsh.bundle manifest + Apache-2.0 + five-language READMEs + aligned keywords/topics + engines declared; npm 0.15.13 (engines.dsh >=0.2.2-0 <0.4.0-0, Node ^24.22.3 || >=26.13.1) and repo HEAD v0.15.13 (commit b32837778526adec8ec710b76b1f8e4ba6b66679; engines.dsh >=0.2.2-0 <0.4.0-0) inspected 2026-12-15; npm and GitHub HEAD/tag are aligned"
         },
         "buildHygiene": {
           "result": "pass",
-          "evidence": "files allowlist + 15 peerDependencies (0.1/0.2 bands) + typecheck/test/build/check:readmes/lockfile/self-contained/prepublishOnly gates present; npm 0.15.6 pack verified 239 files / 3,552,531 bytes with matching integrity; no preinstall/install/postinstall (prepare only, not run for the npm tarball); no malicious install-time pattern observed 2026-12-14"
+          "evidence": "files allowlist + 15 peerDependencies (0.1/0.2/0.3 bands) + typecheck/test/build/check:readmes/lockfile/self-contained/prepublishOnly/check:host-versions gates present; npm 0.15.13 pack verified 241 files / 3,708,864 bytes with matching integrity and shasum; no preinstall/install/postinstall (prepare only, not run for the npm tarball); no malicious install-time pattern observed 2026-12-15"
         },
         "supplyChain": {
           "result": "pass",
           "score": 5,
-          "evidence": "https://api.securityscorecards.dev/projects/github.com/PerryLink/dsh-auto-review score 5.0, run 2026-12-14T13:52:44Z on commit f163e1f98f52e6d34247aae43922fe13ea040244 (scorecard v5.6.0, commit 61e84743356275f6ffca23b1b2f2cb945e19eb96)"
+          "evidence": "https://api.securityscorecards.dev/projects/github.com/PerryLink/dsh-auto-review score 5.0, run 2026-12-15T00:03:07Z on commit b32837778526adec8ec710b76b1f8e4ba6b66679 (scorecard v5.6.0, commit 61e84743356275f6ffca23b1b2f2cb945e19eb96)"
         },
         "releaseIntegrity": {
           "result": "pass",
-          "evidence": "dsh-auto-review@0.15.6 (npm latest, published 2026-12-09T13:34:22Z) tarball matches registry dist.integrity sha512-s0ksfOJNvYBtDNvckMAK2X0gygsu2MKvwkOa4dZwEALPKnF6sf2z5Doo9gJqJ6QRuv3BIp2aiPCxWisZYWazSw== and shasum 0e401e082782ec840e684e773445f54a887c9ea4; `npm audit signatures` verified publish/v0.1 + slsa.dev/provenance/v1 (workflow refs/tags/v0.15.6, publish.yml, resolved commit cc7829d985b79a694ecc1c15dd4ed8b347661759, run 48313046050) on 2026-12-14"
+          "evidence": "dsh-auto-review@0.15.13 (npm latest, published 2026-12-15T00:10:52Z) tarball matches registry dist.integrity sha512-rCtvFawiD+qPJ0kd5/WLHP7aAqSTSWyrgbZcKrCPy7vYlEsYSNJJfuS6mFwZdrZUP6BSF2UJdjnWKkE00C5EGw== and shasum 15ec093a723b0800aa406a101dcd893f5661e92b; `npm audit signatures --registry=https://registry.npmjs.org` verified publish/v0.1 + slsa.dev/provenance/v1 (workflow refs/tags/v0.15.13, publish.yml, resolved commit b32837778526adec8ec710b76b1f8e4ba6b66679, run 49425321053) on 2026-12-15; tarball sha512 also matches the provenance subject"
         },
         "installSmoke": {
           "result": "ok",
-          "evidence": "2026-12-14 isolated DSH_HOME, DSH 0.3.0-rc.2 (built CLI apps/cli/lib/bin.js), profile initialized from shipped headless template; `dsh plugin --profile cert add --ignore-scripts dsh-auto-review@0.15.6` exit 0; `--dump-config` shows row `auto-review` / name `dsh-auto-review`; keyless headless boot exit 1 with MISSING_CREDENTIAL (tree-load proof); no ERR_PNPM_IGNORED_BUILDS; pnpm reported missing-peer warnings because the host provides those peers at runtime"
+          "evidence": "2026-12-15 isolated DSH_HOME /tmp/dsh-cert-smoke-KRHPrd, DSH 0.3.0-rc.2 (built CLI apps/cli/lib/bin.js), profile initialized from shipped headless template; `dsh plugin --profile cert add --ignore-scripts dsh-auto-review@0.15.13` exit 0; `--dump-config` shows row `auto-review` / name `dsh-auto-review`; keyless headless boot exit 1 with MISSING_CREDENTIAL (tree-load proof); no ERR_PNPM_IGNORED_BUILDS; pnpm reported 11 missing-peer warnings because the host provides those peers at runtime; apps/cli/src/bin.ts profile mode reproduced the FiberState missing-export failure, so the built CLI was used"
         }
       },
       "veto": null,
-      "notes": "Re-audited on 2026-12-14; grade A retained. Artifact split is explicit: releaseIntegrity and installSmoke cover npm-latest dsh-auto-review@0.15.6 (published 2026-12-09T13:34:22Z), while manifest/buildHygiene were cross-checked against that package and GitHub repository HEAD v0.15.12 (commit f163e1f98f52e6d34247aae43922fe13ea040244; latest release tag v0.15.12 targets 3cdfaef1839f2b0ec611563d0927f5319165b4b9, 2026-12-13). Version divergence is disclosed: npm dist-tag latest is 0.15.6, not HEAD 0.15.12; HEAD widens engines.dsh to >=0.2.2-0 <0.4.0-0 while npm 0.15.6 still declares >=0.2.2-0 <0.3.0. Install smoke ran on DSH 0.3.0-rc.2; 0.15.6 installed and keyless boot reached MISSING_CREDENTIAL, with pnpm missing-peer warnings (host supplies those peers at runtime) and no ERR_PNPM_IGNORED_BUILDS. Supply-chain score moved 4.1 -> 5.0 (Scorecard v5.6.0 run 2026-12-14T13:52:44Z on commit f163e1f). Install smoke uses --ignore-scripts; the package ships prebuilt lib/ and declares no preinstall/install/postinstall script (prepare only, not run for the npm tarball). Self-assessed: the certifier and the plugin author are the same maintainer; this entry is not independent third-party certification. Add an independent assessor before citing it as external validation.",
+      "notes": "Re-audited on 2026-12-15; grade A retained. Artifact alignment is now complete: npm latest dsh-auto-review@0.15.13 (published 2026-12-15T00:10:52Z), GitHub HEAD/tag v0.15.13 (commit b32837778526adec8ec710b76b1f8e4ba6b66679, release 2026-12-15T00:07:51Z), and the npm tarball all agree; the previous 2026-12-14 divergence between npm 0.15.6 and GitHub HEAD 0.15.12 is resolved. Both npm 0.15.13 and repo HEAD declare engines.dsh >=0.2.2-0 <0.4.0-0 and Node ^24.22.3 || >=26.13.1. Supply-chain score remains 5.0 (Scorecard v5.6.0 run 2026-12-15T00:03:07Z on commit b32837778526adec8ec710b76b1f8e4ba6b66679). Audit tarball grew from the prior 239 files / 3,552,531 bytes to 241 files / 3,708,864 bytes, with no preinstall/install/postinstall script (prepare only, not run for the npm tarball). Install smoke ran on DSH 0.3.0-rc.2 via the built CLI; apps/cli/src/bin.ts profile mode still fails on a missing FiberState export from @deepseek-ai/cordis, so the built CLI was used. pnpm reported 11 missing-peer warnings (host supplies those peers at runtime) and no ERR_PNPM_IGNORED_BUILDS. Self-assessed: the certifier and the plugin author are the same maintainer; this entry is not independent third-party certification. Add an independent assessor before citing it as external validation.",
       "selfAssessed": true,
       "assessor": "PerryLink (maintainer; same party as the plugin author)"
     }

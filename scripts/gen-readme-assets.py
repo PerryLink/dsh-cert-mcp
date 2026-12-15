@@ -330,7 +330,7 @@ def hero(lang: str, skin: str) -> None:
     d.text((x0 + 26, 458), H["grade_cap"], font=font(13, "mono"), fill=ink(skin, "faint"))
     d.text((x0 + 124, 370), H["snapshot_cap"], font=font(13, "mono"),
            fill=ink(skin, "faint"))
-    d.text((x0 + 124, 392), "2026-12-14", font=font(20, "mono"), fill=ink(skin, "text"))
+    d.text((x0 + 124, 392), "2026-12-15", font=font(20, "mono"), fill=ink(skin, "text"))
     d.text((x0 + 124, 432), H["veto"], font=font(15, "mono"), fill=ink(skin, "sub"))
     d.line([x0 + 288, 356, x0 + 288, 500], fill=ink(skin, "grid"), width=2)
 
@@ -400,7 +400,7 @@ FLOW_TEXT = {
     "core_lines": ["src/server.js · one switch", "unknown method → -32601"],
     "data_tag": "data source",
     "data_title": "data/attestations.json",
-    "data_lines": ["embedded · specVersion v1", "generatedAt 2026-12-14"],
+    "data_lines": ["embedded · specVersion v1", "generatedAt 2026-12-15"],
     "data_foot": "≤1/5min · 10s · fallback",
     "data_edge": "loadRegistry",
     "foot1": "read-only: no writes, no code execution, no credentials",

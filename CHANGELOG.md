@@ -36,6 +36,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-15
+
+### Changed
+
+- Certification registry snapshot 2026-12-15 (auto-review 0.15.13, Scorecard 5.0), five-language README sync (version, examples, snapshot dates, notes), and regenerated hero/flow assets.
+- Current version and initialize example moved to 0.2.22; server.json version synced for the MCP Registry.
+
 ## [0.2.21] - 2026-12-15
 
 ### Fixed
