@@ -7,13 +7,13 @@
 
 # dsh-cert-mcp
 
-Versão atual `0.2.22`.
+Versão atual `0.2.23`.
 
 **Um endpoint MCP somente leitura que entrega ao agente os graus de certificação, as datas de snapshot e as evidências em cinco dimensões dos plugins de DSH.**
 
 Antes de recomendar ou instalar um plugin, o agente pode consultar o registro de certificação: o grau, a data em que foi medido, o resultado das cinco dimensões e se houve veto. Três ferramentas somente leitura, um snapshot embutido, transporte stdio — sem escritas, sem execução de código e sem credenciais.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalação](#início-rápido) · [Ferramentas](#capacidades) · [Registro](#dados-e-cobertura) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 Ele responde com uma linha:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.22"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.23"}}}
 ```
 
 Depois, `tools/list` devolve as três ferramentas.
@@ -245,7 +245,7 @@ Segue o registro público. Essa data é um fato do repositório de certificaçã
 
 | Superfície | Estado |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1`（2026-12-12）；`engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o desenvolvimento e os testes rodam contra `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.1 |
+| Harness | `dsh-v0.3.0-rc.4`（2026-12-18）；`engines.dsh`: `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`; o desenvolvimento e os testes rodam contra `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-tools` 0.3.0-rc.4 |
 | Node | `^22.19.0 \|\| >=24.9.0` (`engines.node` no `package.json`) |
 | Peer | `@deepseek-ai/cordis` `^4.0.2 || ~4.2.0-alpha.4`. A metade bundle ainda precisa do serviço `tools` em execução; a metade stdio não precisa de nada além do Node. |
 | MCP | Versão de protocolo `2024-11-05`, apenas a capacidade `tools`, transporte stdio |
