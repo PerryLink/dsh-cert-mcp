@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-वर्तमान संस्करण `0.2.23`।
+वर्तमान संस्करण `0.2.24`।
 
 **एक read-only MCP endpoint जो DSH प्लगइन के प्रमाणन ग्रेड, स्नैपशॉट तिथियाँ और पाँच-आयामी साक्ष्य agent तक पहुँचाता है।**
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 यह एक पंक्ति में उत्तर देता है:
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.23"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.24"}}}
 ```
 
 इसके बाद `tools/list` तीनों टूल दिखाता है।
