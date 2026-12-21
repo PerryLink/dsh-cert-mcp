@@ -7,7 +7,7 @@
 
 # dsh-cert-mcp
 
-当前版本 `0.2.24`。
+当前版本 `0.2.25`。
 
 **一个只读 MCP 端点：把 DSH 插件的认证等级、快照日期与五维证据交给 agent。**
 
@@ -96,7 +96,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | nod
 应看到一行回答：
 
 ```text
-{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.24"}}}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"dsh-cert-mcp","version":"0.2.25"}}}
 ```
 
 再发 `tools/list` 应看到三件工具。
