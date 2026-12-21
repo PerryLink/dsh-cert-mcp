@@ -107,5 +107,9 @@
   "author": {
     "name": "PerryLink",
     "url": "https://github.com/PerryLink"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-cert-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-cert-mcp/issues"
   }
 }
