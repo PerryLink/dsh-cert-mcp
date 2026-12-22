@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Certification MCP",
-    "description": "A read-only MCP endpoint that hands DSH plugin certification grades, snapshot dates and five-dimension evidence to an agent."
+    "description": "A read-only MCP endpoint that hands DSH plugin certification grades, snapshot dates, and five-dimension evidence to an agent.",
+    "detail": "See README.en.md: zero runtime dependencies, three read-only tools (get_certification, list_certified, certification_spec) over an embedded snapshot; frozen reference integration."
   }
 }
