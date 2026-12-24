@@ -15,3 +15,6 @@ autoInstallPeers: true
 # otherwise stay red for 24h after every harness release.
 minimumReleaseAge: 0
 verifyDepsBeforeRun: false
+
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
